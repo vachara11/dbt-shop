@@ -1,0 +1,42 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# ---------- Security Headers ----------
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---------- บล็อกไฟล์สำคัญ ----------
+# 🔴 หมายเหตุ: ได้นำ setup-admin.php ออกชั่วคราวเพื่อให้คุณสร้างแอดมินได้
+# เมื่อสร้างเสร็จแล้ว แนะนำให้ลบไฟล์ setup-admin.php ทิ้งไปเลยครับ
+<FilesMatch "^(database\.sql|\.env|composer\.(json|lock)|README\.md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+# ---------- บล็อกไฟล์ซ่อน ----------
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+# ---------- Gzip ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# ---------- Cache static ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png  "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css   "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

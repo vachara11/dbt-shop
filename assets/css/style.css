@@ -1,0 +1,149 @@
+/* =========================================================
+   DBT Shop — Front-end Theme (Navy Blue & White)
+   ========================================================= */
+:root {
+  --navy-900: #0b2545;
+  --navy-800: #13315c;
+  --navy-700: #1b4965;
+  --navy-500: #2f6f9f;
+  --accent:   #ff7a00;
+  --surface:  #f6f8fb;
+  --border:   #e2e8f0;
+}
+
+body {
+  font-family: "Noto Sans Thai", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--surface);
+  color: #1a2533;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dbt-logo {
+  background: #fff;
+  color: var(--navy-900);
+  padding: .05rem .45rem;
+  border-radius: .35rem;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+/* ---------- Navbar ---------- */
+.dbt-navbar {
+  background: linear-gradient(90deg, var(--navy-900), var(--navy-700));
+  box-shadow: 0 2px 14px rgba(11, 37, 69, .18);
+}
+.dbt-navbar .navbar-brand { font-size: 1.35rem; }
+.dbt-navbar .nav-link {
+  color: rgba(255,255,255,.86) !important;
+  font-weight: 500;
+  border-radius: .4rem;
+  padding: .45rem .8rem !important;
+  transition: background .18s, color .18s;
+}
+.dbt-navbar .nav-link:hover,
+.dbt-navbar .nav-link:focus-visible {
+  color: #fff !important;
+  background: rgba(255,255,255,.12);
+}
+
+/* ---------- Hero ---------- */
+.dbt-hero {
+  background: linear-gradient(160deg, #ffffff 0%, #eef4fb 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Buttons ---------- */
+.btn-navy {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-navy:hover, .btn-navy:focus {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}
+.btn-shopee {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border-radius: .55rem;
+  padding: .55rem .9rem;
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.btn-shopee:hover, .btn-shopee:focus {
+  background: #e86d00;
+  border-color: #e86d00;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 122, 0, .28);
+}
+
+/* ---------- Product Card ---------- */
+.dbt-card {
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  overflow: hidden;
+  background: #fff;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+}
+.dbt-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(11, 37, 69, .12);
+  border-color: #cdd9e8;
+}
+.dbt-card-img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #eef2f7;
+}
+.dbt-card-title {
+  font-weight: 600;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.9em;
+}
+.dbt-badge {
+  background: #e8f0fa;
+  color: var(--navy-800);
+  font-weight: 600;
+  font-size: .72rem;
+  padding: .35em .7em;
+  border-radius: .45rem;
+}
+.dbt-price {
+  color: var(--navy-900);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+/* ---------- Pagination ---------- */
+.pagination .page-link { color: var(--navy-800); }
+.pagination .page-item.active .page-link {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.dbt-footer {
+  background: var(--navy-900);
+  color: #fff;
+}
+.dbt-footer-link { color: rgba(255,255,255,.8); text-decoration: none; }
+.dbt-footer-link:hover { color: #fff; text-decoration: underline; }
+
+/* ---------- Accessibility ---------- */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: 3px solid var(--navy-500);
+  outline-offset: 2px;
+}
